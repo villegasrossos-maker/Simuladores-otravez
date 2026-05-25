@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Contraseñas | Terminal Breach</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="terminal-header">
+            <h1>Sistemas de contraseñas</h1>
+            <div class="status-bar">STATUS: WARNING // SECURITY_LEVEL: CRITICAL</div>
+
+            <nav class="terminal-nav">
+                <button class="nav-btn active" onclick="switchTab('info')">[01] CONTEXTO GLOBAL</button>
+                <button class="nav-btn" onclick="switchTab('cifrar')">[02] CIFRADO POSICIONAL</button>
+                <button class="nav-btn" onclick="switchTab('descifrar')">[03] DECODIFICACIÓN</button>
+                <button class="nav-btn" onclick="switchTab('primos')">[04] MATRIZ PRIMA</button>
+                <button class="nav-btn" onclick="switchTab('fibonacci')">[05] VECTOR 8-BIT</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+
+            <section id="tab-info" class="tab-content active-content">
+                <div class="informacion">
+                    <div class="panel-title">[ ANÁLISIS DEL PROBLEMA Y LÓGICA CRIPTOGRÁFICA ]</div>
+                    <p>
+                        Los métodos de cifrado simétrico tradicionales emplean claves estáticas que vuelven a los datos
+                        vulnerables ante análisis de frecuencias y ataques de diccionario, ya que un mismo carácter
+                        siempre se traduce en el mismo resultado. Este programa resuelve dicha vulnerabilidad mediante
+                        un **desplazamiento criptográfico dinámico, polialfabético y no lineal**. La lógica del sistema
+                        procesa cada carácter de una palabra convirtiéndolo a su valor decimal ASCII y sumándole un
+                        número primo extraído estrictamente de la sucesión de Fibonacci según la posición que ocupe la
+                        letra. Al depender de la posición en la cadena, caracteres idénticos generarán outputs
+                        completamente distintos.
+                    </p>
+                </div>
+
+                <div class="algoritmos-container">
+                    <div class="panel-title">[ REGISTRO DE ALGORITMOS Y SECUENCIAS DEL SISTEMA ]</div>
+                    <div class="algoritmo-box">
+                        <strong>Algoritmo de Cifrado Principal:</strong>
+                        <code>C_i = (ASCII(P_i) + Primo_Fibonacci(i)) Modulo 255</code>
+
+                        <strong style="margin-top: 10px; display: block;">Algoritmo Binario de Matriz (8-Bit):</strong>
+                        <code>F_pos = &prod; (Fibonacci(1) ... Fibonacci(pos-1)) &rarr; Binario(8-bits) &rarr; Reemplazo[0='_', 1='*']</code>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-cifrar" class="tab-content">
+                <div class="card form1">
+                    <h3>// CIFRAR PALABRA</h3>
+
+                    <div class="seccion-info">
+                        <strong>PROBLEMA:</strong> La repetición de patrones en textos planos facilita el
+                        criptoanálisis. Si la palabra "CASA" se cifra con un método estático, ambas 'A' tendrían el
+                        mismo símbolo final.
+                        <br><strong>SOLUCIÓN:</strong> Esta sección altera cada carácter sumando un número primo
+                        indexado de Fibonacci según su posición en la cadena. Rompe la simetría y dispersa las
+                        frecuencias estadísticas de las letras.
+                    </div>
+
+                    <input type="text" id="palabraInput" placeholder="Entrada de texto plano...">
+                    <button id="btnCifrar">EJECUTAR CIFRADO</button>
+                    <div class="resultado-box">
+                        <span class="label">SALIDA:</span>
+                        <div class="resultado" id="resultadoCifrado"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-descifrar" class="tab-content">
+                <div class="card form2">
+                    <h3>// DESCIFRAR CÓDIGO</h3>
+
+                    <div class="seccion-info">
+                        <strong>PROBLEMA:</strong> Transmitir un mensaje cifrado requiere un algoritmo inverso exacto
+                        que no dependa del almacenamiento de claves masivas, lo cual saturaría canales de comunicación
+                        limitados.
+                        <br><strong>SOLUCIÓN:</strong> Reconstruye el texto original restando el mismo primo posicional
+                        dinámico generado por la secuencia matemática. Si el bit resultante es negativo, se aplica un
+                        ajuste modular cíclico de base 256.
+                    </div>
+
+                    <input type="text" id="codigoInput" placeholder="Entrada de texto cifrado...">
+                    <button id="btnDescifrar">DECODIFICAR DATA</button>
+                    <div class="resultado-box">
+                        <span class="label">SALIDA:</span>
+                        <div class="resultado" id="resultadoDescifrado"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-primos" class="tab-content">
+                <div class="card form-prime alert-zone">
+                    <h3>// GENERADOR DE PATRÓN PRIMO</h3>
+
+                    <div class="seccion-info alert-info">
+                        <strong>PROBLEMA:</strong> Los generadores pseudoaleatorios lineales estándar son predecibles si
+                        un atacante intercepta la semilla inicial, comprometiendo los sistemas de cifrado por flujo.
+                        <br><strong>SOLUCIÓN:</strong> Este submódulo mitiga la predictibilidad mediante un algoritmo de forzado matemático irreversible. Al seleccionar un primo base ($x$), el sistema aplica la ecuación no lineal $(3x + 1)$ para proyectar un salto exponencial. Debido a que el resultado rara vez es un número primo, el script ejecuta un bucle iterativo que evalúa y avanza secuencialmente hasta hallar el siguiente número primo absoluto en la matriz numérica. Este ciclo se repite en cascada durante seis generaciones consecutivas, destruyendo cualquier correlación lineal o simetría estadística. El resultado es una "firma digital" o cadena de bloques caótica (representada mediante vectores separados por el pulso ⚡), ideal para simular la dispersión de llaves criptográficas dinámicas de alta seguridad.
+                    </div>
+
+                    <label for="selectPrimo">SELECCIONAR PRIMO BASE (2-200):</label>
+                    <select id="selectPrimo">
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="7">7</option>
+                        <option value="11">11</option>
+                        <option value="13">13</option>
+                        <option value="17">17</option>
+                        <option value="19">19</option>
+                        <option value="23">23</option>
+                        <option value="197">197</option>
+                        <option value="199">199</option>
+                    </select>
+                    <button id="btnPatronPrimo" class="btn-danger">CREAR PATRÓN</button>
+                    <div class="resultado-box">
+                        <span class="label">PATRÓN GENERADO:</span>
+                        <div class="resultado custom-code" id="resultadoPatronPrimo"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-fibonacci" class="tab-content">
+                <div class="card form-fibonacci alert-zone">
+                    <h3>// MATRIZ FIBONACCI 24-BIT (* / _)</h3>
+
+                    <div class="seccion-info alert-info">
+                        <strong>PROBLEMA:</strong> Los sistemas de autenticación basados en texto plano son fácilmente
+                        vulnerables a ataques de interceptación visual de contraseñas.
+                        <br><strong>SOLUCIÓN:</strong> Este apartado procesa un rango numérico de entrada (1-40) y genera la secuencia iterativa de Fibonacci hasta dicha posición. Acto seguido, calcula el producto acumulado de todos los factores previos de la serie de manera no lineal. Debido al crecimiento exponencial de la sucesión, estas magnitudes masivas se convierten a su representación en sistema binario puro y se truncan de forma estricta a un bloque de 8 bits significativos. Finalmente, para garantizar el hermetismo visual, los pulsos binarios se codifican mediante un mapa de caracteres abstracto: los bits activos (1) mutan en asteriscos (`*`) y los pasivos (0) en guiones (`_`), vectorizando la información en un patrón puramente gráfico e indescifrable a simple vista.
+                    </div>
+
+                    <input type="number" id="fibonacciInput" min="1" max="80"
+                        placeholder="Rango de secuencia (1-40)...">
+                    <button id="btnFibonacciBinario" class="btn-danger">PROCESAR BINARIO</button>
+                    <div class="resultado-box">
+                        <span class="label">CÓDIGO RESULTANTE:</span>
+                        <div class="resultado matrix-output" id="resultadoFibonacciBinario"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="imagenes-container">
+            <div class="img"><img src="Imagenes/img1.png" alt="Img 1"></div>
+            <div class="img1"><img src="Imagenes/img2.png" alt="Img 2"></div>
+        </footer>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // Ocultar todos los apartados
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active-content'));
+
+            // Quitar estado activo de los botones
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar apartado seleccionado
+            document.getElementById('tab-' + tabId).classList.add('active-content');
+
+            // Activar botón presionado
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+    <script src="script/script.js"></script>
+</body>
+
+</html>

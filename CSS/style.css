@@ -1,0 +1,414 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y CONFIGURACIÓN TEMÁTICA (CYBERPUNK / HACKER)
+   ========================================================================== */
+:root {
+    --bg-color: #050505;
+    --panel-bg: #0d0d0d;
+    
+    /* Paleta Estándar: Verde Terminal */
+    --border-green: #00ff00;
+    --text-green: #33ff33;
+    --text-dim: #888888;
+    --shadow-green: rgba(0, 255, 0, 0.2);
+    
+    /* Paleta de Alerta: Rojo Terrorífico */
+    --border-red: #ff0033;
+    --text-red: #ff3355;
+    --shadow-red: rgba(255, 0, 51, 0.4);
+}
+
+/* Reset de márgenes y tipografía monoespaciada obligatoria */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-green);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   2. CABECERA (HEADER) Y SISTEMA DE NAVEGACIÓN (TABS)
+   ========================================================================== */
+.terminal-header {
+    border: 1px solid var(--border-green);
+    background: var(--panel-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px var(--shadow-green);
+}
+
+.terminal-header h1 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px var(--text-green);
+}
+
+.status-bar {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+/* Barra de botones para alternar apartados */
+.terminal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    border-top: 1px dashed var(--border-green);
+    padding-top: 15px;
+}
+
+.nav-btn {
+    flex: 1;
+    min-width: 150px;
+    background: #000;
+    color: var(--text-green);
+    border: 1px solid var(--border-green);
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: var(--border-green);
+    color: #000;
+    box-shadow: 0 0 12px var(--border-green);
+}
+
+/* Lógica de visibilidad para las secciones */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active-content {
+    display: block;
+    animation: scanline 0.15s ease-out;
+}
+
+/* ==========================================================================
+   3. SECCIONES DE INFORMACIÓN Y PANELES DE ALGORITMOS
+   ========================================================================== */
+.informacion {
+    border: 1px solid var(--border-green);
+    background: var(--panel-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    color: var(--border-green);
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.informacion p {
+    color: #a0ffa0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* Bloques individuales de "Problema/Solución" dentro de cada módulo */
+.seccion-info {
+    background: rgba(0, 255, 0, 0.03);
+    border: 1px solid rgba(0, 255, 0, 0.25);
+    padding: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #a0ffa0;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Contenedor de Fórmulas Matemáticas */
+.algoritmos-container {
+    border: 1px solid var(--border-green);
+    background: var(--panel-bg);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 15px rgba(0, 255, 0, 0.05);
+}
+
+.algoritmo-box {
+    background-color: #000;
+    border-left: 3px solid var(--border-green);
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.algoritmo-box code {
+    display: block;
+    color: #00ffcc;
+    font-size: 1rem;
+    padding: 6px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   4. COMPONENTES DE INTERFAZ (TARJETAS, INPUTS Y BOTONES)
+   ========================================================================== */
+.card {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-green);
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.05);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    color: var(--border-green);
+}
+
+/* Entradas de Datos y Selectores */
+input[type="text"], 
+input[type="number"], 
+select {
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--border-green);
+    color: var(--text-green);
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+    outline: none;
+    border-radius: 0; /* Estilo terminal cuadrado */
+}
+
+input:focus, 
+select:focus {
+    box-shadow: 0 0 12px var(--border-green);
+}
+
+label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: bold;
+    display: block;
+}
+
+/* Botones de acción */
+.card button {
+    width: 100%;
+    background: var(--border-green);
+    color: #000;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card button:hover {
+    background: #000;
+    color: var(--border-green);
+    border: 1px solid var(--border-green);
+    box-shadow: 0 0 15px var(--border-green);
+}
+
+/* Cajas de Salida de Resultados */
+.resultado-box {
+    margin-top: 20px;
+    background: #000;
+    border: 1px dashed var(--border-green);
+    padding: 15px;
+    min-height: 70px;
+}
+
+.resultado-box .label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.resultado {
+    word-break: break-all;
+    font-size: 1.15rem;
+    color: #fff;
+}
+
+/* ==========================================================================
+   5. ENFOQUE ROJO TERRORÍFICO (ZONAS DE ALERTA CRÍTICA)
+   ========================================================================== */
+.alert-zone {
+    border: 1px solid var(--border-red);
+    color: var(--text-red);
+    box-shadow: 0 0 15px var(--shadow-red);
+}
+
+.alert-zone h3 {
+    color: var(--border-red);
+    text-shadow: 0 0 5px var(--shadow-red);
+}
+
+.alert-zone input, 
+.alert-zone select {
+    border: 1px solid var(--border-red);
+    color: var(--text-red);
+}
+
+.alert-zone input:focus, 
+.alert-zone select:focus {
+    box-shadow: 0 0 12px var(--border-red);
+}
+
+.alert-zone .resultado-box {
+    border: 1px dashed var(--border-red);
+}
+
+.alert-info {
+    background: rgba(255, 0, 51, 0.03);
+    border: 1px solid rgba(255, 0, 51, 0.25);
+    color: #ff99aa;
+}
+
+/* Botones de Alerta Crítica */
+.btn-danger {
+    background: var(--border-red) !important;
+    color: #fff !important;
+}
+
+.btn-danger:hover {
+    background: #000 !important;
+    color: var(--text-red) !important;
+    border: 1px solid var(--border-red) !important;
+    box-shadow: 0 0 15px var(--border-red) !important;
+}
+
+/* Salida de Matriz binaria especial de 8 bits (* / _) */
+.matrix-output {
+    font-size: 1.6rem;
+    letter-spacing: 6px;
+    font-weight: bold;
+    color: #ff3355;
+    text-shadow: 0 0 10px var(--shadow-red);
+    text-align: center;
+}
+
+/* Código customizado para patrones primos */
+.custom-code {
+    color: #ffaa44;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA (CONTENEDOR DE IMÁGENES)
+   ========================================================================== */
+.imagenes-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+.imagenes-container div {
+    flex: 1;
+    max-width: 45%;
+    text-align: center;
+}
+
+.imagenes-container img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border-green);
+    /* Tinte verde cibernético para las imágenes */
+    filter: grayscale(100%) brightness(0.7) sepia(100%) hue-rotate(90deg);
+}
+
+/* ==========================================================================
+   7. RESPONSIVIDAD PARA DISPOSITIVOS MÓVILES (SMARTPHONES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .terminal-header {
+        padding: 15px;
+    }
+
+    .terminal-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .terminal-nav {
+        flex-direction: column; /* Menú vertical en celulares */
+        gap: 8px;
+    }
+
+    .nav-btn {
+        width: 100%;
+        font-size: 0.8rem;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .algoritmo-box code {
+        font-size: 0.8rem;
+    }
+
+    .informacion p, 
+    .seccion-info {
+        font-size: 0.85rem;
+        text-align: left;
+    }
+
+    .matrix-output {
+        font-size: 1.3rem;
+        letter-spacing: 4px;
+    }
+
+    .imagenes-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .imagenes-container div {
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+/* Animación sutil de refresco de pantalla terminal */
+@keyframes scanline {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
